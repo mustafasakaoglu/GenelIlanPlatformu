@@ -133,6 +133,9 @@ include "header.php";
                         <?php echo htmlspecialchars($ilan["kategori_adi"]); ?> | <?php echo htmlspecialchars($ilan["konum"]); ?>
                     </div>
                     <a href="ilan_detay.php?id=<?php echo $ilan["id"]; ?>" class="btn">İlanı İncele</a>
+
+                    <a href="karsilastir.php?ekle=<?php echo $ilan["id"]; ?>" class="btn btn-gri">Karşılaştır</a>
+                    
                 </div>
             </div>
         <?php endwhile; ?>

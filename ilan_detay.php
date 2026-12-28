@@ -21,6 +21,7 @@ include "header.php";
 
 <div class="kutu">
     <a href="index.php" class="btn btn-gri" style="margin-top:0; margin-bottom:15px;">← İlanlara Dön</a>
+    <a href="karsilastir.php?ekle=<?php echo $ilan["id"]; ?>" class="btn" style="margin-top:0; margin-bottom:15px;">Karşılaştır</a>
 
     <?php if ($ilan["resim"] != ""): ?>
         <img src="uploads/<?php echo htmlspecialchars($ilan["resim"]); ?>" style="width:100%; max-height:420px; object-fit:contain; background:#e5e7eb; border-radius:6px; margin-bottom:15px;">
