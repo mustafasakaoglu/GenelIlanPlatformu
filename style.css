@@ -1,0 +1,237 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: #1d4ed8;
+}
+
+/* Üst Menü */
+.ust-menu {
+    background-color: #1e3a8a;
+    color: #fff;
+    padding: 15px 0;
+}
+
+.menu-icerik {
+    width: 92%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.menu-linkler a {
+    color: #fff;
+    margin-left: 15px;
+    font-size: 14px;
+}
+
+.menu-linkler a:hover {
+    text-decoration: underline;
+}
+
+/* Ana İçerik Alanı */
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 25px auto;
+    min-height: 70vh;
+}
+
+h1, h2, h3 {
+    margin-bottom: 15px;
+}
+
+/* Kutular ve Formlar */
+.kutu {
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.form-kutusu {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    margin-top: 12px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+/* Butonlar */
+.btn {
+    display: inline-block;
+    background-color: #1e3a8a;
+    color: #fff;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.btn:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-yesil {
+    background-color: #15803d;
+}
+
+.btn-kirmizi {
+    background-color: #b91c1c;
+}
+
+.btn-gri {
+    background-color: #4b5563;
+}
+
+/* İlan Kartları */
+.ilan-listesi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.ilan-karti {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    width: calc(33.33% - 12px);
+    overflow: hidden;
+}
+
+.ilan-karti img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #e5e7eb;
+}
+
+.ilan-icerik {
+    padding: 12px;
+}
+
+.fiyat {
+    color: #15803d;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 6px 0;
+}
+
+.bilgi {
+    font-size: 13px;
+    color: #555;
+}
+
+/* Filtre Satırı */
+.filtre-satiri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: end;
+}
+
+.filtre-alan {
+    flex: 1;
+    min-width: 140px;
+}
+
+/* Tablo */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+table th {
+    background-color: #e5e7eb;
+}
+
+/* Mesaj Kutuları */
+.basari {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 10px;
+    border: 1px solid #86efac;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.hata {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 10px;
+    border: 1px solid #fca5a5;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* Alt Bilgi */
+.alt-bilgi {
+    background-color: #1f2937;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .ilan-karti {
+        width: 100%;
+    }
+}
