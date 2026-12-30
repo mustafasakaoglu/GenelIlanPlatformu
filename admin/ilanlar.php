@@ -8,11 +8,20 @@ if (!isset($_SESSION["kullanici_id"]) || $_SESSION["rol"] != "admin") {
 
 if (isset($_GET["sil"])) {
     $id = (int)$_GET["sil"];
-    $s = mysqli_query($baglanti, "SELECT resim FROM ilanlar WHERE id = $id");
+    $s = mysqli_query($baglanti, "SELECT * FROM ilanlar WHERE id = $id");
     if (mysqli_num_rows($s) == 1) {
         $ilan = mysqli_fetch_assoc($s);
         if ($ilan["resim"] != "" && file_exists("../uploads/" . $ilan["resim"])) {
             unlink("../uploads/" . $ilan["resim"]);
+        }
+        if (!empty($ilan["ek_resimler"])) {
+            $ek_dizi = explode(",", $ilan["ek_resimler"]);
+            foreach ($ek_dizi as $ek_r) {
+                $ek_r = trim($ek_r);
+                if ($ek_r != "" && file_exists("../uploads/" . $ek_r)) {
+                    unlink("../uploads/" . $ek_r);
+                }
+            }
         }
         mysqli_query($baglanti, "DELETE FROM ilanlar WHERE id = $id");
     }
