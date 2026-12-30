@@ -1,6 +1,7 @@
 <?php
 include "baglanti.php";
 
+// Giriş kontrolü
 if (!isset($_SESSION["kullanici_id"])) {
     header("Location: giris.php");
     exit;
@@ -9,6 +10,7 @@ if (!isset($_SESSION["kullanici_id"])) {
 $kullanici_id = (int)$_SESSION["kullanici_id"];
 $id = isset($_GET["id"]) ? (int)$_GET["id"] : 0;
 
+// Sadece ilan sahibinin ilanını getir
 $sonuc = mysqli_query($baglanti, "SELECT * FROM ilanlar WHERE id = $id AND kullanici_id = $kullanici_id");
 if (mysqli_num_rows($sonuc) == 0) {
     header("Location: ilanlarim.php");
@@ -19,6 +21,7 @@ $ilan = mysqli_fetch_assoc($sonuc);
 $hata = "";
 $mesaj = "";
 
+// İlan güncelleme işlemi
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $kategori_id = (int)$_POST["kategori_id"];
     $baslik      = mysqli_real_escape_string($baglanti, trim($_POST["baslik"]));
@@ -123,6 +126,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 $kategoriler = mysqli_query($baglanti, "SELECT * FROM kategoriler ORDER BY kategori_adi");
 
+// Mevcut özellikleri kutulara ayır
 $mevcut_oz = array();
 if (!empty($ilan["ozellikler"])) {
     $oz_satirlar = explode("\n", $ilan["ozellikler"]);

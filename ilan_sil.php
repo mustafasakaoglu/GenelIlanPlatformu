@@ -1,6 +1,7 @@
 <?php
 include "baglanti.php";
 
+// Giriş kontrolü
 if (!isset($_SESSION["kullanici_id"])) {
     header("Location: giris.php");
     exit;
@@ -9,6 +10,7 @@ if (!isset($_SESSION["kullanici_id"])) {
 $kullanici_id = (int)$_SESSION["kullanici_id"];
 $id = isset($_GET["id"]) ? (int)$_GET["id"] : 0;
 
+// Sadece ilan sahibinin ilanını ve fotoğraflarını sil
 $sonuc = mysqli_query($baglanti, "SELECT * FROM ilanlar WHERE id = $id AND kullanici_id = $kullanici_id");
 
 if (mysqli_num_rows($sonuc) == 1) {

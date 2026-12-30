@@ -1,6 +1,7 @@
 <?php
 include "baglanti.php";
 
+// Giriş kontrolü
 if (!isset($_SESSION["kullanici_id"])) {
     header("Location: giris.php");
     exit;
@@ -17,6 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $fiyat        = (float)$_POST["fiyat"];
     $konum        = mysqli_real_escape_string($baglanti, trim($_POST["konum"]));
     $durum        = mysqli_real_escape_string($baglanti, trim($_POST["durum"]));
+    // Seçilen kategori özelliklerini birleştir
     $ozellik_satirlar = array();
     if (isset($_POST["oz"]) && is_array($_POST["oz"])) {
         foreach ($_POST["oz"] as $oz_ad => $oz_deger) {
@@ -34,6 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($baslik == "" || $aciklama == "" || $konum == "" || $fiyat <= 0 || $kategori_id <= 0) {
         $hata = "Lütfen tüm alanları doğru şekilde doldurun.";
     } else {
+        // Kapak fotoğrafı yükleme
         if (isset($_FILES["resim"]) && $_FILES["resim"]["name"] != "") {
             $uzanti = strtolower(pathinfo($_FILES["resim"]["name"], PATHINFO_EXTENSION));
             $izinli = array("jpg", "jpeg", "png", "webp");
@@ -71,6 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
 
+        // İlanı veritabanına ekle
         if ($hata == "") {
             $ek_resimler_str = mysqli_real_escape_string($baglanti, implode(",", $ek_resimler_listesi));
             $ekle = mysqli_query($baglanti, "INSERT INTO ilanlar (kullanici_id, kategori_id, baslik, aciklama, fiyat, konum, durum, ozellikler, resim, ek_resimler)

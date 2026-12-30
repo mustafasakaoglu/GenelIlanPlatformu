@@ -11,6 +11,7 @@
 </head>
 <body>
 
+<!-- Üst menü -->
 <div class="ust-menu">
     <div class="menu-icerik">
         <a href="/proje/index.php" class="logo">
@@ -27,6 +28,7 @@
             <?php $karsilastir_sayi = isset($_SESSION['karsilastir']) ? count($_SESSION['karsilastir']) : 0; ?>
             <a href="/proje/karsilastir.php">Karşılaştır<?php if ($karsilastir_sayi > 0) echo " ($karsilastir_sayi)"; ?></a>
 
+            <!-- Oturum ve role göre menü linkleri -->
             <?php if (isset($_SESSION['kullanici_id'])): ?>
                 <a href="/proje/ilan_ekle.php">İlan Ekle</a>
                 <a href="/proje/ilanlarim.php">İlanlarım</a>

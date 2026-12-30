@@ -1,6 +1,7 @@
 <?php
 include "baglanti.php";
 
+// Zaten giriş yapıldıysa ana sayfaya yönlendir
 if (isset($_SESSION["kullanici_id"])) {
     header("Location: index.php");
     exit;
@@ -9,6 +10,7 @@ if (isset($_SESSION["kullanici_id"])) {
 $hata = "";
 $eposta_deger = "";
 
+// Giriş formu kontrolü
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $eposta_deger = trim($_POST["eposta"]);
     $eposta = mysqli_real_escape_string($baglanti, $eposta_deger);
@@ -17,6 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($eposta == "" || $sifre == "") {
         $hata = "Lütfen e-posta ve şifrenizi girin.";
     } else {
+        // E-posta ve şifre doğrulama
         $sonuc = mysqli_query($baglanti, "SELECT * FROM kullanicilar WHERE eposta = '$eposta'");
 
         if (mysqli_num_rows($sonuc) == 1) {

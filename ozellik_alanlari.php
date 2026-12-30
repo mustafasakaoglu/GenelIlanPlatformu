@@ -3,6 +3,7 @@ if (!isset($mevcut_oz) || !is_array($mevcut_oz)) {
     $mevcut_oz = array();
 }
 
+// Form kutularını dolduran yardımcı fonksiyonlar
 function oz_deger($mevcut_oz, $anahtar) {
     return isset($mevcut_oz[$anahtar]) ? htmlspecialchars($mevcut_oz[$anahtar]) : "";
 }
@@ -387,6 +388,7 @@ function oz_isaretli($mevcut_oz, $anahtar) {
 </div>
 
 <script>
+// Seçili kategoriye göre ilgili kutuları aç
 function ozellikleriGoster() {
     var secim = document.getElementById("kategori_sec");
     var ipucu = document.getElementById("oz-ipucu");

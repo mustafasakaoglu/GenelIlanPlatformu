@@ -1,6 +1,7 @@
 <?php
 include "baglanti.php";
 
+// İlan, kategori ve satıcı bilgilerini getir
 $id = isset($_GET["id"]) ? (int)$_GET["id"] : 0;
 $sonuc = mysqli_query($baglanti, "SELECT ilanlar.*, kategoriler.kategori_adi, kullanicilar.ad_soyad, kullanicilar.telefon
                                    FROM ilanlar
@@ -17,6 +18,7 @@ if (mysqli_num_rows($sonuc) == 0) {
 
 $ilan = mysqli_fetch_assoc($sonuc);
 
+// Kapak ve ek fotoğrafları galeri dizisine ekle
 $tum_resimler = array();
 if (!empty($ilan["resim"])) {
     $tum_resimler[] = $ilan["resim"];
@@ -110,6 +112,7 @@ include "header.php";
 </div>
 
 <script>
+// Küçük resme tıklayınca büyük resmi değiştir
 function resimDegistir(kucukResim) {
     document.getElementById("buyukResim").src = kucukResim.src;
     var tum = document.querySelectorAll(".galeri-kucuk img");

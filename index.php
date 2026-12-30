@@ -1,6 +1,7 @@
 <?php
 include "baglanti.php";
 
+// Filtre ve arama değerlerini al
 $ara       = isset($_GET["ara"]) ? trim($_GET["ara"]) : "";
 $kategori  = isset($_GET["kategori"]) ? (int)$_GET["kategori"] : 0;
 $konum     = isset($_GET["konum"]) ? trim($_GET["konum"]) : "";
@@ -10,6 +11,7 @@ $max_fiyat = isset($_GET["max_fiyat"]) ? trim($_GET["max_fiyat"]) : "";
 $sirala    = isset($_GET["sirala"]) ? $_GET["sirala"] : "yeni";
 $filtre_hata = "";
 
+// Dinamik filtre koşulları
 $kosullar = array();
 
 if ($ara != "") {
@@ -49,6 +51,7 @@ if (count($kosullar) > 0) {
     $where = "WHERE " . implode(" AND ", $kosullar);
 }
 
+// Sıralama ayarı
 $order = "ORDER BY ilanlar.id DESC";
 if ($sirala == "ucuz") {
     $order = "ORDER BY ilanlar.fiyat ASC";
@@ -56,6 +59,7 @@ if ($sirala == "ucuz") {
     $order = "ORDER BY ilanlar.fiyat DESC";
 }
 
+// İlanları ve kategorileri çek
 $sorgu = "SELECT ilanlar.*, kategoriler.kategori_adi, kullanicilar.ad_soyad
           FROM ilanlar
           JOIN kategoriler ON ilanlar.kategori_id = kategoriler.id

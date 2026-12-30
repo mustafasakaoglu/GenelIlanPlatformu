@@ -1,11 +1,13 @@
 <?php
 include "baglanti.php";
 
+// Giriş kontrolü
 if (!isset($_SESSION["kullanici_id"])) {
     header("Location: giris.php");
     exit;
 }
 
+// Giriş yapan kullanıcının ilanlarını getir
 $kullanici_id = (int)$_SESSION["kullanici_id"];
 $sonuc = mysqli_query($baglanti, "SELECT ilanlar.*, kategoriler.kategori_adi
                                    FROM ilanlar

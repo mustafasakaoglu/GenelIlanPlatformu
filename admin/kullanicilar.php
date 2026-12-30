@@ -1,6 +1,7 @@
 <?php
 include "../baglanti.php";
 
+// Admin yetki kontrolü
 if (!isset($_SESSION["kullanici_id"]) || $_SESSION["rol"] != "admin") {
     header("Location: ../giris.php");
     exit;
@@ -8,6 +9,7 @@ if (!isset($_SESSION["kullanici_id"]) || $_SESSION["rol"] != "admin") {
 
 $kendi_id = (int)$_SESSION["kullanici_id"];
 
+// Kullanıcı silme (kendi hesabı hariç)
 if (isset($_GET["sil"])) {
     $id = (int)$_GET["sil"];
     if ($id != $kendi_id) {
@@ -17,6 +19,7 @@ if (isset($_GET["sil"])) {
     exit;
 }
 
+// Rol değiştirme (admin / kullanici)
 if (isset($_GET["rol_degistir"])) {
     $id = (int)$_GET["rol_degistir"];
     if ($id != $kendi_id) {
@@ -31,6 +34,7 @@ if (isset($_GET["rol_degistir"])) {
     exit;
 }
 
+// Kullanıcıları listele
 $sonuc = mysqli_query($baglanti, "SELECT * FROM kullanicilar ORDER BY id DESC");
 
 include "../header.php";

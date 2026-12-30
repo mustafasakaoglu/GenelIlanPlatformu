@@ -1,11 +1,13 @@
 <?php
 include "../baglanti.php";
 
+// Admin yetki kontrolü
 if (!isset($_SESSION["kullanici_id"]) || $_SESSION["rol"] != "admin") {
     header("Location: ../giris.php");
     exit;
 }
 
+// Uygunsuz ilanı ve fotoğraflarını sil
 if (isset($_GET["sil"])) {
     $id = (int)$_GET["sil"];
     $s = mysqli_query($baglanti, "SELECT * FROM ilanlar WHERE id = $id");
@@ -29,6 +31,7 @@ if (isset($_GET["sil"])) {
     exit;
 }
 
+// Tüm ilanları listele
 $sonuc = mysqli_query($baglanti, "SELECT ilanlar.*, kategoriler.kategori_adi, kullanicilar.ad_soyad
                                    FROM ilanlar
                                    JOIN kategoriler ON ilanlar.kategori_id = kategoriler.id

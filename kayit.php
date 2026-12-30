@@ -1,6 +1,7 @@
 <?php
 include "baglanti.php";
 
+// Zaten giriş yapıldıysa ana sayfaya yönlendir
 if (isset($_SESSION["kullanici_id"])) {
     header("Location: index.php");
     exit;
@@ -15,6 +16,7 @@ $eposta_deger = "";
 $telefon_deger = "";
 $sehir_deger = "";
 
+// Kayıt formu kontrolü
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $ad            = trim($_POST["ad"]);
     $soyad         = trim($_POST["soyad"]);
@@ -36,6 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $telefon  = mysqli_real_escape_string($baglanti, $telefon_deger);
         $sehir    = mysqli_real_escape_string($baglanti, $sehir_deger);
 
+        // E-posta kontrolü ve yeni üye ekleme
         $kontrol = mysqli_query($baglanti, "SELECT id FROM kullanicilar WHERE eposta = '$eposta'");
 
         if (mysqli_num_rows($kontrol) > 0) {

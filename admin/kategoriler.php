@@ -1,6 +1,7 @@
 <?php
 include "../baglanti.php";
 
+// Admin yetki kontrolü
 if (!isset($_SESSION["kullanici_id"]) || $_SESSION["rol"] != "admin") {
     header("Location: ../giris.php");
     exit;

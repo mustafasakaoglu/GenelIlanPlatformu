@@ -1,11 +1,13 @@
 <?php
 include "../baglanti.php";
 
+// Admin yetki kontrolü
 if (!isset($_SESSION["kullanici_id"]) || $_SESSION["rol"] != "admin") {
     header("Location: ../giris.php");
     exit;
 }
 
+// Özet sayıları getir
 $kullanici_sayisi = mysqli_fetch_row(mysqli_query($baglanti, "SELECT COUNT(*) FROM kullanicilar"))[0];
 $ilan_sayisi      = mysqli_fetch_row(mysqli_query($baglanti, "SELECT COUNT(*) FROM ilanlar"))[0];
 $kategori_sayisi  = mysqli_fetch_row(mysqli_query($baglanti, "SELECT COUNT(*) FROM kategoriler"))[0];
