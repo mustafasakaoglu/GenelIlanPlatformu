@@ -1,10 +1,17 @@
 <?php
 include "baglanti.php";
 
+if (isset($_SESSION["kullanici_id"])) {
+    header("Location: index.php");
+    exit;
+}
+
 $hata = "";
+$eposta_deger = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $eposta = mysqli_real_escape_string($baglanti, trim($_POST["eposta"]));
+    $eposta_deger = trim($_POST["eposta"]);
+    $eposta = mysqli_real_escape_string($baglanti, $eposta_deger);
     $sifre  = trim($_POST["sifre"]);
 
     if ($eposta == "" || $sifre == "") {
@@ -34,8 +41,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 include "header.php";
 ?>
 
-<div class="kutu form-kutusu">
-    <h2>Giriş Yap</h2>
+<div class="kutu auth-kutu auth-kutu-giris">
+    <h2 class="auth-baslik">Giriş Yap</h2>
+    <p class="auth-aciklama">Hepsİlan hesabınıza giriş yapın.</p>
 
     <?php if ($hata != ""): ?>
         <div class="hata"><?php echo $hata; ?></div>
@@ -43,13 +51,17 @@ include "header.php";
 
     <form method="POST">
         <label>E-posta</label>
-        <input type="email" name="eposta" required>
+        <input type="email" name="eposta" value="<?php echo htmlspecialchars($eposta_deger); ?>" required>
 
         <label>Şifre</label>
         <input type="password" name="sifre" required>
 
-        <button type="submit" class="btn">Giriş Yap</button>
+        <button type="submit" class="btn btn-turuncu btn-genis">Giriş Yap</button>
     </form>
+
+    <div class="auth-alt-link">
+        Hesabınız yok mu? <a href="kayit.php">Kayıt Ol</a>
+    </div>
 </div>
 
 <?php include "footer.php"; ?>

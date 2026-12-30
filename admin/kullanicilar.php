@@ -31,7 +31,7 @@ if (isset($_GET["rol_degistir"])) {
     exit;
 }
 
-$sonuc = mysqli_query($baglanti, "SELECT id, ad_soyad, eposta, rol, kayit_tarihi FROM kullanicilar ORDER BY id DESC");
+$sonuc = mysqli_query($baglanti, "SELECT * FROM kullanicilar ORDER BY id DESC");
 
 include "../header.php";
 ?>
@@ -45,6 +45,8 @@ include "../header.php";
             <th>ID</th>
             <th>Ad Soyad</th>
             <th>E-posta</th>
+            <th>Telefon</th>
+            <th>Şehir</th>
             <th>Rol</th>
             <th>Kayıt Tarihi</th>
             <th>İşlem</th>
@@ -54,6 +56,8 @@ include "../header.php";
                 <td><?php echo $k["id"]; ?></td>
                 <td><?php echo htmlspecialchars($k["ad_soyad"]); ?></td>
                 <td><?php echo htmlspecialchars($k["eposta"]); ?></td>
+                <td><?php echo !empty($k["telefon"]) ? htmlspecialchars($k["telefon"]) : "-"; ?></td>
+                <td><?php echo !empty($k["sehir"]) ? htmlspecialchars($k["sehir"]) : "-"; ?></td>
                 <td><?php echo htmlspecialchars($k["rol"]); ?></td>
                 <td><?php echo date("d.m.Y", strtotime($k["kayit_tarihi"])); ?></td>
                 <td>
