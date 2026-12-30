@@ -16,19 +16,19 @@ include "../header.php";
 <h1>Yönetim Paneli</h1>
 
 <div class="ilan-listesi">
-    <div class="ilan-karti" style="padding:20px;">
+    <div class="ilan-karti panel-karti">
         <h3>Toplam Kullanıcı</h3>
         <div class="fiyat" style="font-size:28px;"><?php echo $kullanici_sayisi; ?></div>
         <a href="kullanicilar.php" class="btn">Kullanıcıları Yönet</a>
     </div>
 
-    <div class="ilan-karti" style="padding:20px;">
+    <div class="ilan-karti panel-karti">
         <h3>Toplam İlan</h3>
         <div class="fiyat" style="font-size:28px;"><?php echo $ilan_sayisi; ?></div>
         <a href="ilanlar.php" class="btn">İlanları Yönet</a>
     </div>
 
-    <div class="ilan-karti" style="padding:20px;">
+    <div class="ilan-karti panel-karti">
         <h3>Toplam Kategori</h3>
         <div class="fiyat" style="font-size:28px;"><?php echo $kategori_sayisi; ?></div>
         <a href="kategoriler.php" class="btn">Kategorileri Yönet</a>

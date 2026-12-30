@@ -13,8 +13,13 @@ $mesaj = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["ekle"])) {
     $ad = mysqli_real_escape_string($baglanti, trim($_POST["kategori_adi"]));
     if ($ad != "") {
-        mysqli_query($baglanti, "INSERT INTO kategoriler (kategori_adi) VALUES ('$ad')");
-        $mesaj = "Kategori eklendi.";
+        $var_mi = mysqli_query($baglanti, "SELECT id FROM kategoriler WHERE LOWER(kategori_adi) = LOWER('$ad')");
+        if (mysqli_num_rows($var_mi) > 0) {
+            $hata = "Bu kategori zaten mevcut.";
+        } else {
+            mysqli_query($baglanti, "INSERT INTO kategoriler (kategori_adi) VALUES ('$ad')");
+            $mesaj = "Kategori eklendi.";
+        }
     } else {
         $hata = "Kategori adı boş olamaz.";
     }
@@ -25,8 +30,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["guncelle"])) {
     $id = (int)$_POST["id"];
     $ad = mysqli_real_escape_string($baglanti, trim($_POST["kategori_adi"]));
     if ($id > 0 && $ad != "") {
-        mysqli_query($baglanti, "UPDATE kategoriler SET kategori_adi = '$ad' WHERE id = $id");
-        $mesaj = "Kategori güncellendi.";
+        $var_mi = mysqli_query($baglanti, "SELECT id FROM kategoriler WHERE LOWER(kategori_adi) = LOWER('$ad') AND id != $id");
+        if (mysqli_num_rows($var_mi) > 0) {
+            $hata = "Bu kategori zaten mevcut.";
+        } else {
+            mysqli_query($baglanti, "UPDATE kategoriler SET kategori_adi = '$ad' WHERE id = $id");
+            $mesaj = "Kategori güncellendi.";
+        }
     }
 }
 
